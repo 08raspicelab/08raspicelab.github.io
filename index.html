@@ -110,7 +110,9 @@ h2{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.35;margin:14px
 .flask{width:100%;max-width:200px;margin:0 auto;display:block}
 .gauge .g-title{font-size:12px;letter-spacing:.26em;color:var(--steel);margin-bottom:8px}
 .stages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
-.stages .st{font-size:14px;color:#8a877f;padding-left:18px;position:relative;line-height:1.5}
+.stages .st{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:#8a877f;padding-left:18px;position:relative;line-height:1.5}
+.stages .st b{margin-left:10px;font-weight:600;letter-spacing:.14em}
+.stages .st.open b{color:var(--gold)}
 .stages .st::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:1.5px solid #b8b4aa}
 .stages .st.done{color:#3a3936}.stages .st.done::before{background:#9C6C10;border-color:#9C6C10}
 .stages .st.now{color:var(--ink);font-weight:700}.stages .st.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
@@ -275,7 +277,7 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
     </svg>
     <figcaption>
       <div class="g-title mono">ROAD TO OPEN</div>
-      <ol class="stages"><li class="st">11月　HELLO</li><li class="grp"><span class="grp-t">オープン準備</span><ol><li class="st">12月　店づくり</li><li class="st">1月　厨房とメニュー</li><li class="st">2月　仕上げ</li></ol></li><li class="st">3月頃　OPEN</li></ol>
+      <ol class="stages"><li class="st">MONTH 11<b>HELLO</b></li><li class="st">MONTH 12</li><li class="st">MONTH 01</li><li class="st">MONTH 02</li><li class="st open">MONTH 03<b>OPEN ?</b></li></ol>
       <p class="g-note">液の高さは、オープンまでの道のり。泡は、毎週の試作です。</p>
     </figcaption>
     </figure>
@@ -397,8 +399,6 @@ const T={
  '.bar nav a':{en:['About','Now Testing','Lab Journal','Building the Lab','Access'],ko:['연구소 소개','지금의 연구','연구 일지','연구소가 생기기까지','오시는 길']},
  '.hero .sub':{en:['Spice dishes and deli in Tsuruichi, Takamatsu. A small, take-out-only lab.'],ko:['다카마쓰 쓰루이치초의 스파이스 요리와 델리. 테이크아웃 전문의 작은 연구소입니다.']},
  '.label b':{en:['In progress'],ko:['연구 중']},
- '.stages .st':{en:['Nov　HELLO','Dec　Building the shop','Jan　Kitchen &amp; menu','Feb　Finishing touches','Mar 2027　OPEN'],ko:['11월　HELLO','12월　가게 만들기','1월　주방과 메뉴','2월　마무리','3월경　OPEN']},
- '.stages .grp-t':{en:['Getting ready to open'],ko:['오픈 준비']},
  '.g-note':{en:['The liquid shows how close we are to opening. The bubbles are our weekly trials.'],ko:['액체의 높이는 오픈까지의 여정. 거품은 매주의 시작품입니다.']},
  '#about h2':{en:['A spice lab where<br>aroma comes first.'],ko:['향으로 즐기는,<br>스파이스 실험실.']},
  '#about .lead':{en:['Our theme is “a spice laboratory.” Rather than heat, we focus on aroma and the seasons, developing spice dishes and deli one plate at a time. For lunch — and on weekends (Fri–Sat), for dinner too.','A small shop run by one person, from prep to hand-off. It may take a little longer when we are busy, but every plate is handed over with care.'],ko:['08RA SPICE LAB의 테마는 ‘스파이스 실험실’. 매운맛보다 향과 계절을 즐기는 스파이스 요리와 델리를 한 접시씩 연구하고 있습니다. 점심으로, 주말(금・토)에는 저녁으로도.','준비부터 전달까지 혼자 운영하는 작은 가게입니다. 붐비는 시간에는 기다리실 수 있지만, 한 접시 한 접시 정성껏 건네드립니다.']},
