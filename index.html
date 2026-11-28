@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08RA SPICE LAB｜高松のスパイスラボ</title>
+<meta name="description" content="高松・鶴市町のスパイスカレーとデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。2027年3月頃オープン予定。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="08RA SPICE LAB｜高松のスパイスラボ">
+<meta property="og:description" content="高松・鶴市町のスパイスカレーとデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。">
+<meta property="og:url" content="https://08raspicelab.github.io/">
+<meta property="og:image" content="https://08raspicelab.github.io/img/counter_done.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://08raspicelab.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tile:#F3F1EB; --paper:#FBFAF7; --ink:#1C1C1B; --steel:#6A6862; --line:#D8D4CA;
+  --gold:#C08A1E; --gold-soft:#F2E3BF; --olive:#66743A; --olive-soft:#E3E8D2; --sea:#24506A; --sea-deep:#183A4E;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--tile);color:var(--ink);font-family:var(--round);font-weight:500;line-height:1.85;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.mono{font-family:var(--mono);letter-spacing:.08em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* 白タイルの目地 */
+.tilebg{background-color:var(--tile);background-image:
+  linear-gradient(var(--line) 1px,transparent 1px),
+  linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 28px;background-position:-1px -1px}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+.bar.solid{background:rgba(251,250,247,.92);color:var(--ink);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.bar .brand{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.18em;text-decoration:none}
+.bar nav{display:flex;gap:22px;font-size:14px}
+.bar nav a{text-decoration:none;opacity:.9}
+.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.ig{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:13px;text-decoration:none;font-weight:700}
+@media (max-width:760px){.bar nav{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero .photo{position:absolute;inset:-4%;background:url(img/counter_done.jpg) center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate;filter:saturate(.85)}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(20,20,19,.55) 0%,rgba(20,20,19,.15) 35%,rgba(20,20,19,.75) 100%)}
+#spice{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero .inner{position:relative;z-index:2;padding:0 22px 9vh;max-width:1120px;margin:0 auto;width:100%}
+.lab-id{display:inline-flex;gap:14px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.22em;opacity:.9}
+.lab-id .dot{width:9px;height:9px;border-radius:50%;background:#7CD38A;box-shadow:0 0 0 0 rgba(124,211,138,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,211,138,.7)}70%{box-shadow:0 0 0 12px rgba(124,211,138,0)}100%{box-shadow:0 0 0 0 rgba(124,211,138,0)}}
+.hero h1{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;-webkit-text-stroke:.035em currentColor;paint-order:stroke fill;font-size:clamp(34px,6.8vw,82px);line-height:1.3;margin:18px 0 14px;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .sub{font-size:clamp(15px,2vw,19px);opacity:0;animation:fade 1s 1.6s forwards}
+@keyframes fade{to{opacity:.95}}
+.hero .stamp{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade 1s 2s forwards}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:6px 12px;background:rgba(0,0,0,.25)}
+.chip.gold{border-color:var(--gold);background:var(--gold);color:#1c1c1b;font-weight:600}
+.scroll-cue{position:absolute;right:26px;bottom:28px;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.3em;writing-mode:vertical-rl;opacity:.8}
+.scroll-cue::after{content:"";display:block;width:1px;height:56px;margin:10px auto 0;background:#fff;animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--tile);overflow:hidden;white-space:nowrap;border-block:1px solid #000}
+.ticker .run{display:inline-block;padding:14px 0;animation:run 32s linear infinite;font-family:var(--mono);font-size:13px;letter-spacing:.2em}
+.ticker .run span{margin:0 26px}
+.ticker .run b{color:var(--gold);font-weight:600}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:110px 0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--steel);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+h2{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.35;margin:14px 0 22px}
+.lead{font-size:17px;max-width:36em;color:#2d2d2b}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+.flask{max-width:360px;margin:0 auto}
+.flask .liq{animation:slosh 4s ease-in-out infinite}
+@keyframes slosh{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+.flask .bub{animation:bub 3.2s ease-in infinite;opacity:0}
+.flask .bub:nth-child(2){animation-delay:.9s}.flask .bub:nth-child(3){animation-delay:1.7s}.flask .bub:nth-child(4){animation-delay:2.4s}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+@media (max-width:860px){.specs{grid-template-columns:1fr}}
+.spec{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:22px 22px 24px;position:relative;transition:transform .35s,box-shadow .35s}
+.spec:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:8px 10px 0 var(--ink)}
+.spec .no{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--steel);display:flex;justify-content:space-between}
+.spec h3{font-size:22px;margin:10px 0 6px;font-weight:900}
+.spec p{margin:0;font-size:15px;color:#3a3936}
+.spec .tag{position:absolute;top:-12px;right:18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:3px 10px;border-radius:999px;color:#fff}
+.t-gold{background:var(--gold)}.t-olive{background:var(--olive)}.t-sea{background:var(--sea)}
+
+/* kagawa */
+.kagawa{background:var(--sea);color:#F2F5F6;position:relative;overflow:hidden;padding:120px 0 150px}
+.kagawa .eyebrow{color:#B9D0DC}
+.kagawa .lead{color:#E3ECF0}
+.waves{position:absolute;left:0;right:0;bottom:0;height:120px}
+.waves path{animation:wave 9s ease-in-out infinite alternate}
+.waves path:nth-child(2){animation-duration:12s}
+@keyframes wave{to{transform:translateX(-120px)}}
+.olive{position:absolute;right:6%;top:70px;width:min(260px,34vw);opacity:.95;animation:sway 6s ease-in-out infinite;transform-origin:20% 90%}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px}
+
+/* trials */
+.trials{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+@media (max-width:860px){.trials{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.trials{grid-template-columns:1fr}}
+.card{background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.card .ph{aspect-ratio:4/5;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.card:hover .ph img{transform:scale(1.06)}
+.card .tx{padding:16px 18px 20px}
+.card .tx .mono{font-size:11px;color:var(--gold);font-weight:600}
+.card .tx h3{margin:4px 0 0;font-size:18px;font-weight:700;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:var(--ink);color:var(--tile);border-radius:999px;padding:14px 26px;text-decoration:none;font-weight:700;transition:gap .3s,background .3s}
+.btn:hover{gap:16px;background:#000}
+
+/* timeline */
+.timeline{position:relative;margin-top:50px;display:grid;gap:56px}
+.timeline::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--line)}
+.timeline .prog{position:absolute;left:18px;top:0;width:2px;background:var(--gold);height:0;transition:height .2s linear}
+.step{display:grid;grid-template-columns:40px 1fr 1fr;gap:26px;align-items:center}
+@media (max-width:760px){.step{grid-template-columns:40px 1fr}.step .ph{grid-column:2}}
+.step .pin{width:38px;height:38px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:600;position:relative;z-index:1}
+.step .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.step .ph img{width:100%;height:100%;object-fit:cover}
+.step h3{margin:0 0 6px;font-size:21px;font-weight:900}
+.step p{margin:0;color:#3a3936}
+
+/* reserve + data */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;padding:30px}
+.panel h3{margin:0 0 10px;font-size:22px;font-weight:900}
+.data{width:100%;border-collapse:collapse;font-size:15px}
+.data th{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--steel);text-align:left;font-weight:500;padding:11px 12px 11px 0;vertical-align:top;width:7.5em;border-bottom:1px dashed var(--line)}
+.data td{padding:10px 0;border-bottom:1px dashed var(--line)}
+.note{font-size:13px;color:var(--steel)}
+
+/* hero label (Le Labo style) */
+.label{position:absolute;z-index:2;right:6vw;top:18vh;background:#FBFAF7;color:var(--ink);width:210px;padding:14px 16px 16px;border-radius:4px;transform:rotate(4deg);box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:0;animation:drop 1s 2.3s cubic-bezier(.2,.8,.2,1) forwards}
+.label b{display:block;font-family:var(--round);font-size:20px;letter-spacing:.02em;margin:6px 0 8px;font-weight:900}
+.label .row{display:flex;justify-content:space-between;border-top:1px dashed #bbb;padding-top:5px;margin-top:5px}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(-6deg)}to{opacity:1;transform:rotate(4deg)}}
+@media (max-width:760px){.label{display:none}}
+
+/* journal */
+.journal{background:var(--paper);padding-bottom:90px}
+.jscroll{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px max(20px,calc((100vw - 1120px)/2 + 20px)) 20px;scrollbar-width:thin}
+.jcard{flex:0 0 250px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .35s,box-shadow .35s;text-decoration:none}
+.jcard:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 16px 30px rgba(0,0,0,.12)}
+.jcard .ph{aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
+.jcard .ph img{width:100%;height:100%;object-fit:cover}
+.jcard .tx{padding:12px 14px 16px}
+.jcard .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;display:flex;justify-content:space-between;color:var(--steel)}
+.jcard .series{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:#fff;border-radius:999px;padding:2px 9px}
+.jcard h3{margin:6px 0 0;font-size:16px;line-height:1.5;font-weight:700}
+.s-road{background:var(--ink)}.s-note{background:var(--gold)}.s-trial{background:var(--olive)}.s-diary{background:var(--sea)}
+
+/* lab sheet */
+.lab-sheet{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.sheet-head{display:flex;justify-content:space-between;font-size:11px;color:var(--steel);border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.stamp-round{position:absolute;right:22px;bottom:22px;width:96px;height:96px;border:2.5px solid var(--gold);color:var(--gold);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:600;line-height:1.3;transform:rotate(-12deg);opacity:.85}
+
+/* footer */
+footer{background:var(--ink);color:var(--tile);padding:90px 0 40px;text-align:center}
+footer .big{font-weight:900;font-size:clamp(24px,4vw,38px);line-height:1.5;margin:0 0 26px}
+footer .btn{background:var(--gold);color:var(--ink)}
+footer .logo{width:160px;margin:56px auto 18px;opacity:.9}
+footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.6}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.hero h1 .ch,.hero .sub,.hero .stamp{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top">08RA SPICE LAB</a>
+  <nav><a href="#about">研究所について</a><a href="#trial">いまの研究</a><a href="#journal">研究日誌</a><a href="#log">研究所ができるまで</a><a href="#access">アクセス</a></nav>
+  <a class="ig" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="photo" role="img" aria-label="白いタイルのカウンター"></div>
+  <canvas id="spice" aria-hidden="true"></canvas>
+  <div class="inner">
+    <div class="lab-id"><span class="dot"></span><span>NOW RESEARCHING</span><span>／ TAKAMATSU, KAGAWA</span></div>
+    <h1 id="title" aria-label="四国の食材を、スパイスで研究する。">四国の食材を、<br>スパイスで研究する。</h1>
+    <p class="sub">高松・鶴市町のスパイスカレーとデリ。テイクアウト専門の、小さな研究所です。</p>
+    <div class="stamp"><span class="chip gold">OPEN 2027.03 頃</span><span class="chip">TAKE OUT ONLY</span><span class="chip">CURRY ／ DELI ／ SPICE KIT</span></div>
+  </div>
+  <div class="label" aria-hidden="true">08RA SPICE LAB<b>研究中</b><div class="row"><span>LAB No.</span><span>001</span></div><div class="row"><span>PLACE</span><span>TAKAMATSU</span></div><div class="row"><span>OPEN</span><span>2027.03</span></div></div>
+  <div class="scroll-cue">SCROLL</div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="run" id="run"></div></div>
+
+<!-- ABOUT -->
+<section id="about" class="tilebg">
+  <div class="wrap about">
+    <svg class="flask rv" viewBox="0 0 300 360" role="img" aria-label="スパイスの入ったフラスコ">
+      <defs><clipPath id="fc"><path d="M118 30h64v92l86 168c10 20-4 42-26 42H58c-22 0-36-22-26-42l86-168z"/></clipPath></defs>
+      <g clip-path="url(#fc)">
+        <rect x="0" y="0" width="300" height="360" fill="#FBFAF7"/>
+        <path class="liq" d="M-40 220 C 20 200, 60 240, 120 220 S 220 200, 280 220 S 360 240, 400 220 V 400 H -40 Z" fill="#C08A1E" opacity=".9"/>
+        <path class="liq" style="animation-delay:-1.5s" d="M-40 236 C 30 222, 70 252, 130 236 S 230 222, 290 236 S 360 250, 400 236 V 400 H -40 Z" fill="#9C6C10" opacity=".6"/>
+        <g fill="#fff"><circle class="bub" cx="120" cy="300" r="6"/><circle class="bub" cx="165" cy="310" r="4"/><circle class="bub" cx="190" cy="295" r="5"/><circle class="bub" cx="140" cy="315" r="3"/></g>
+      </g>
+      <path d="M118 30h64v92l86 168c10 20-4 42-26 42H58c-22 0-36-22-26-42l86-168z" fill="none" stroke="#1C1C1B" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="108" y="20" width="84" height="16" rx="4" fill="#1C1C1B"/>
+      <g font-family="IBM Plex Mono,monospace" font-size="11" fill="#6A6862" letter-spacing="2"><text x="200" y="160">— 300</text><text x="214" y="200">— 200</text><text x="232" y="240">— 100</text></g>
+    </svg>
+    <div>
+      <div class="eyebrow rv">ABOUT THE LAB</div>
+      <h2 class="rv d1">香りで食べてもらう、<br>スパイスの実験室。</h2>
+      <p class="lead rv d2">08RA SPICE LAB のテーマは「スパイスの実験室」。辛さで押さず、香りと季節を楽しむカレーとデリを、ひと皿ずつ研究しています。お昼ごはんに、週末（金・土）は夕ごはんにも。</p>
+      <p class="lead rv d3">仕込みからお渡しまで、店主ひとりの小さな店です。混み合う時間はお待たせすることがありますが、一皿ずつ丁寧にお渡しします。</p>
+    </div>
+  </div>
+  <div class="wrap specs">
+    <article class="spec rv"><span class="tag t-gold">MAIN</span><div class="no"><span>SAMPLE No.01</span><span>CURRY</span></div><h3>スパイスカレー</h3><p>香りを楽しむカレーを研究中。辛くしたい方には、チリを足してお渡しします。</p></article>
+    <article class="spec rv d1"><span class="tag t-olive">DAILY</span><div class="no"><span>SAMPLE No.02</span><span>DELI</span></div><h3>デリ 5〜6種</h3><p>野菜を中心に、季節で入れ替え。カレーに添えても、その日のおかずにしても。</p></article>
+    <article class="spec rv d2"><span class="tag t-sea">AT HOME</span><div class="no"><span>SAMPLE No.03</span><span>SPICE KIT</span></div><h3>スパイスキット</h3><p>お店の香りを、ご家庭で。店頭で販売する予定です。</p></article>
+  </div>
+</section>
+
+<!-- KAGAWA -->
+<section class="kagawa">
+  <svg class="olive" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M30 180 C 70 130, 110 90, 180 30" fill="none" stroke="#C9D4A6" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#9DB06A"><ellipse cx="70" cy="128" rx="30" ry="9" transform="rotate(-50 70 128)"/><ellipse cx="102" cy="100" rx="30" ry="9" transform="rotate(-20 102 100)"/><ellipse cx="128" cy="70" rx="28" ry="8" transform="rotate(-60 128 70)"/><ellipse cx="150" cy="56" rx="26" ry="8" transform="rotate(-10 150 56)"/></g>
+    <g fill="#3E4A22"><circle cx="88" cy="128" r="9"/><circle cx="120" cy="92" r="8"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow rv">FROM KAGAWA</div>
+    <h2 class="rv d1">瀬戸内のとなりの、<br>小さな研究所。</h2>
+    <p class="lead rv d2">高松の、穏やかな海と空のそば。四国の食材とスパイスの組み合わせを、季節ごとに試していきます。</p>
+    <div class="facts rv d3"><span>TAKAMATSU</span><span>TSURUICHI</span><span>SHIKOKU INGREDIENTS</span><span>SEASONAL</span></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C 200 20, 400 100, 600 60 S 1000 20, 1200 60 S 1600 100, 1800 60 V120 H0Z" fill="#1E4560" opacity=".9"/>
+    <path d="M0 80 C 200 50, 400 110, 600 80 S 1000 50, 1200 80 S 1600 110, 1800 80 V120 H0Z" fill="#F3F1EB"/>
+  </svg>
+</section>
+
+<!-- TRIAL -->
+<section id="trial">
+  <div class="wrap">
+    <div class="eyebrow rv">LAB TRIAL</div>
+    <h2 class="rv d1">いまの研究。</h2>
+    <p class="lead rv d2">試作したものを、Instagram で記録しています。メニューはオープンまでに少しずつ決めていきます。</p>
+    <div class="trials">
+      <article class="card rv"><div class="ph"><video src="img/trial001_loop.mp4" poster="img/trial001_poster.jpg" autoplay muted loop playsinline aria-label="LAB TRIAL #001 安納芋とベーコンの試作" style="width:100%;height:100%;object-fit:cover"></video></div><div class="tx"><div class="mono">LAB TRIAL #001</div><h3>安納芋とベーコン</h3></div></article>
+      <article class="card rv d1"><div class="ph"><img src="img/note01_curry.jpg" alt="カレーの試作" loading="lazy"></div><div class="tx"><div class="mono">LAB NOTE #01</div><h3>カレーの試作をはじめました</h3></div></article>
+      <article class="card rv d2"><div class="ph"><img src="img/note01_cumin.jpg" alt="クミン" loading="lazy"></div><div class="tx"><div class="mono">SPICE NOTE</div><h3>スパイスを一つずつ知る</h3></div></article>
+    </div>
+    <a class="btn rv" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">試作の続きを Instagram で見る <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal" class="journal">
+  <div class="wrap">
+    <div class="eyebrow rv">LAB JOURNAL</div>
+    <h2 class="rv d1">研究日誌。</h2>
+    <p class="lead rv d2">Instagram で記録してきた回を、ここにも残していきます。横に動かして見られます。</p>
+  </div>
+  <div class="jscroll rv" id="jscroll" tabindex="0" aria-label="研究日誌の一覧"></div>
+</section>
+
+<!-- LOG -->
+<section id="log" class="tilebg">
+  <div class="wrap">
+    <div class="eyebrow rv">LAB LOG</div>
+    <h2 class="rv d1">研究所ができるまで。</h2>
+    <div class="timeline" id="tl">
+      <div class="prog" id="prog"></div>
+      <div class="step rv"><div class="pin">01</div><div><h3>骨組みから</h3><p>カウンターは、木の骨組みからはじまりました。</p></div><div class="ph"><img src="img/counter_start.jpg" alt="カウンターの骨組み" loading="lazy"></div></div>
+      <div class="step rv"><div class="pin">02</div><div><h3>天板がのる</h3><p>黒い天板がのって、お渡しの場所のかたちが見えてきました。</p></div><div class="ph"><img src="img/counter_top.jpg" alt="天板がのったカウンター" loading="lazy"></div></div>
+      <div class="step rv"><div class="pin">03</div><div><h3>白いタイル</h3><p>白いタイルを張って、実験室らしい顔つきに。</p></div><div class="ph"><img src="img/counter_tile.jpg" alt="白いタイルのカウンター" loading="lazy"></div></div>
+      <div class="step rv"><div class="pin">04</div><div><h3>研究所のカウンター</h3><p>ここで、ひと皿ずつお渡しします。続きは Instagram の「開業への道」で。</p></div><div class="ph"><img src="img/counter_done.jpg" alt="完成したカウンター" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="wrap">
+    <div class="eyebrow rv">LAB DATA</div>
+    <h2 class="rv d1">ご予約とお店のこと。</h2>
+    <div class="split">
+      <div class="panel lab-sheet rv">
+        <div class="sheet-head mono"><span>LAB SHEET</span><span>No.08RA-001</span></div>
+        <h3>テイクアウト専門の、<br>小さな研究所です。</h3>
+        <p>店内でのお食事はできません。売り切れしだい、早めに閉めることがあります。最新の状況は Instagram でお知らせします。</p>
+        <div class="stamp-round mono" aria-hidden="true">TAKE<br>OUT<br>ONLY</div>
+      </div>
+      <div class="panel rv d1">
+        <table class="data">
+          <tr><th>店名</th><td>08RA SPICE LAB<br><span class="note">オハラ スパイス ラボ</span></td></tr>
+          <tr><th>業態</th><td>スパイスカレー・デリのテイクアウト専門店／スパイスキット</td></tr>
+          <tr><th>所在地</th><td>香川県高松市鶴市町<br><span class="note">詳しい場所はオープンが近づいたらお知らせします</span></td></tr>
+          <tr><th>オープン</th><td>2027年3月頃</td></tr>
+          <tr><th>営業日</th><td>火・水 11:00〜16:00<br>金・土 11:00〜19:00</td></tr>
+          <tr><th>定休日</th><td>日・月・木</td></tr>
+          <tr><th>駐車場</th><td>2台</td></tr>
+          <tr><th>お支払い</th><td>現金、クレジットカード（Visa・Mastercard）、QRコード決済</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">オープンの日は、<br>Instagram でいちばん早くお知らせします。</p>
+    <a class="btn" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">@08ra_spicelab をフォロー <span aria-hidden="true">→</span></a>
+    <img class="logo" src="img/logo_white.png" alt="08RA SPICE LAB">
+    <small>© 08RA SPICE LAB ／ TAKAMATSU, KAGAWA</small>
+  </div>
+</footer>
+
+<script>
+// title: split into characters for the rise animation
+(function(){
+  const t=document.getElementById('title'); const parts=t.innerHTML.split('<br>'); let i=0;
+  t.innerHTML=parts.map(p=>[...p].map(c=>`<span class="ch" aria-hidden="true" style="animation-delay:${0.25+0.05*(i++)}s">${c}</span>`).join('')).join('<br>');
+})();
+// ticker
+(function(){
+  const items=['NOW TESTING','<b>スパイスカレー</b>','<b>野菜のデリ</b>','<b>スパイスキット</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN 2027.03 頃'];
+  const one=items.map(s=>`<span>${s}</span><span>▸</span>`).join(''); document.getElementById('run').innerHTML=one+one+one+one;
+})();
+// journal (posted on Instagram only)
+(function(){
+  const J=[
+    ['2026.11.21','開業への道','s-road','#04','img/road04.jpg','開業への道 #04'],
+    ['2026.11.18','LAB TRIAL','s-trial','#001','img/trial001_poster.jpg','安納芋とベーコン'],
+    ['2026.11.16','SPICE NOTE','s-note','#04','img/note_cardamom.jpg','カルダモン'],
+    ['2026.11.14','開業への道','s-road','#03','img/road03.jpg','なぜ、高松だったのか'],
+    ['2026.11.12','SPICE NOTE','s-note','#03','img/note_pepper.jpg','黒こしょう'],
+    ['2026.11.09','SPICE NOTE','s-note','#02','img/note_cumin.jpg','クミン'],
+    ['2026.11.07','開業への道','s-road','#02','img/road02.jpg','なぜ東京を離れたのか'],
+    ['2026.11.06','SPICE NOTE','s-note','#01','img/note_turmeric.jpg','ターメリック'],
+    ['2026.11.04','研究日誌','s-diary','#01','img/note01_curry.jpg','カレーの試作をはじめました'],
+    ['2026.10.31','開業への道','s-road','#01','img/road01.jpg','08RA SPICE LAB、つくっています']
+  ];
+  document.getElementById('jscroll').innerHTML=J.map(([d,s,c,n,img,t])=>`<a class="jcard" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener"><div class="ph"><img src="${img}" alt="${s} ${n} ${t}" loading="lazy"></div><div class="tx"><div class="meta"><span>${d}</span><span>${n}</span></div><span class="series ${c}">${s}</span><h3>${t}</h3></div></a>`).join('');
+})();
+// top bar
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>innerHeight*.7),{passive:true});
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// timeline progress
+const tl=document.getElementById('tl'),prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));prog.style.height=(p*100)+'%'},{passive:true});
+// spice particles (turmeric / olive / pepper)
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=document.getElementById('spice'),x=c.getContext('2d');let W,H,ps=[];
+  const cols=['rgba(192,138,30,.85)','rgba(232,190,90,.8)','rgba(157,176,106,.8)','rgba(255,255,255,.7)','rgba(60,45,30,.7)'];
+  function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}
+  function make(){return{x:Math.random()*W,y:H+Math.random()*H*.5,r:(Math.random()*2.6+.8)*devicePixelRatio,v:(Math.random()*.45+.15)*devicePixelRatio,w:Math.random()*Math.PI*2,c:cols[Math.random()*cols.length|0]}}
+  size();addEventListener('resize',size);for(let i=0;i<90;i++){const p=make();p.y=Math.random()*H;ps.push(p)}
+  (function tick(){x.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.35*devicePixelRatio;if(p.y<-10)Object.assign(p,make());x.beginPath();x.fillStyle=p.c;x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(tick)})();
+})();
+</script>
+</body>
+</html>
