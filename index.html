@@ -12,6 +12,9 @@
 <meta property="og:image" content="https://08raspicelab.github.io/img/counter_done.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://08raspicelab.github.io/">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FM53J79D2Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FM53J79D2Y');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -202,6 +205,8 @@ footer .btn{background:var(--gold);color:var(--ink)}
 footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:34px 0 0;font-size:14px}
 footer .links a{color:var(--tile);opacity:.8;text-underline-offset:5px}
 footer .links a:hover{opacity:1}
+footer .ga-note{max-width:40em;margin:18px auto 0;font-size:11px;line-height:1.7;opacity:.55}
+footer .ga-note a{color:inherit}
 footer .logo{width:160px;margin:56px auto 18px;opacity:.9}
 footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.6}
 
@@ -361,6 +366,7 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
     <p class="links"><a href="https://sites.google.com/view/08raspicelab/%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener">店舗インフォメーション・各種リンク</a><a href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a></p>
     <img class="logo" src="img/logo_white.png" alt="08RA SPICE LAB">
     <small>© 08RA SPICE LAB ／ TAKAMATSU, KAGAWA</small>
+    <p class="ga-note">このサイトでは、より見やすくするためのアクセス解析に Google アナリティクスを使っています（個人を特定する情報は集めていません）。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のデータの使い方</a></p>
   </div>
 </footer>
 
@@ -393,6 +399,7 @@ const T={
  '.data td':{en:['08RA SPICE LAB<br><span class="note">Ohara Spice Lab</span>','Take-out spice dishes (curry &amp; lu rou fan) and deli / spice kits','Tsuruichi-cho, Takamatsu, Kagawa<br><span class="note">The exact location will be announced closer to opening.</span>','Around March 2027','Tue–Wed 11:00–16:00<br>Fri–Sat 11:00–19:00','Sun, Mon, Thu','2 spaces','Cash, credit cards (Visa, Mastercard), QR code payments'],ko:['08RA SPICE LAB<br><span class="note">오하라 스파이스 랩</span>','스파이스 요리(카레 &amp; 루러우판)와 델리 테이크아웃 전문점 / 스파이스 키트','가가와현 다카마쓰시 쓰루이치초<br><span class="note">자세한 위치는 오픈이 가까워지면 알려 드립니다.</span>','2027년 3월경','화・수 11:00~16:00<br>금・토 11:00~19:00','일・월・목','2대','현금, 신용카드(Visa・Mastercard), QR코드 결제']},
  'footer .big':{en:['We will announce opening day<br>first on Instagram.'],ko:['오픈 날짜는<br>Instagram에서 가장 먼저 알려 드립니다.']},
  'footer .links a':{en:['Shop info &amp; links','Instagram'],ko:['가게 안내 · 링크','Instagram']},
+ 'footer .ga-note':{en:['This site uses Google Analytics to understand how visitors use it (no personally identifying information is collected). <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener">How Google uses data</a>'],ko:['이 사이트는 더 보기 좋게 만들기 위해 Google 애널리틱스로 접속을 분석합니다(개인을 식별하는 정보는 수집하지 않습니다). <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener">Google의 데이터 사용 방식</a>']},
  'footer .btn':{en:['Follow @08ra_spicelab <span aria-hidden="true">→</span>'],ko:['@08ra_spicelab 팔로우 <span aria-hidden="true">→</span>']}
 };
 const TITLE={ja:'四国の食材を、<br>スパイスで研究する。',en:'Shikoku ingredients,<br>studied with spice.',ko:'시코쿠의 식재료를,<br>스파이스로 연구합니다.'};
@@ -430,6 +437,26 @@ function setLang(l){
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
   setLang(l);
 })();
+// ===== analytics events (GA4) =====
+function track(name,params){try{if(window.gtag)gtag('event',name,params||{})}catch(e){}}
+// which sections were seen (once per page view)
+(function(){
+  const seen=new Set();
+  const so=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id||e.target.className.split(' ')[0];if(e.isIntersecting&&!seen.has(id)){seen.add(id);track('section_view',{section:id,lang:document.documentElement.lang})}}),{threshold:.4});
+  document.querySelectorAll('#about,.kagawa,#trial,#journal,#log,#access,footer').forEach(s=>so.observe(s));
+})();
+// what was pressed
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a,button');if(!a)return;
+  const href=a.getAttribute('href')||'';
+  if(a.closest('.lang')){track('lang_switch',{to:a.dataset.l});return}
+  if(a.classList.contains('jcard')){track('journal_click',{title:(a.querySelector('h3')||a).textContent.trim()});return}
+  if(href.includes('instagram.com')){track('instagram_click',{place:(a.closest('header,section,footer')||{}).id||(a.closest('footer')?'footer':'header')});return}
+  if(href.includes('sites.google.com')){track('hub_click',{place:'footer'});return}
+  if(href.startsWith('#')){track('nav_click',{to:href.slice(1)});return}
+});
+// trial video played
+(function(){const v=document.querySelector('#trial video');if(v){let done=false;v.addEventListener('playing',()=>{if(!done){done=true;track('video_play',{video:'lab_trial_001'})}})}})();
 // top bar
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>innerHeight*.7),{passive:true});
