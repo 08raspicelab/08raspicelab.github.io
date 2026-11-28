@@ -106,7 +106,16 @@ h2{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.35;margin:14px
 /* about */
 .about{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
 @media (max-width:860px){.about{grid-template-columns:1fr}}
-.flask{max-width:360px;margin:0 auto}
+.gauge{margin:0;display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;max-width:460px}
+.flask{width:100%;max-width:200px;margin:0 auto;display:block}
+.gauge .g-title{font-size:12px;letter-spacing:.26em;color:var(--steel);margin-bottom:8px}
+.stages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
+.stages li{font-size:14px;color:#8a877f;padding-left:18px;position:relative;line-height:1.5}
+.stages li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:1.5px solid #b8b4aa}
+.stages li.done{color:#3a3936}.stages li.done::before{background:#9C6C10;border-color:#9C6C10}
+.stages li.now{color:var(--ink);font-weight:700}.stages li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+.g-note{margin:12px 0 0;font-size:13px;color:var(--steel);line-height:1.7}
+@media (max-width:860px){.gauge{grid-template-columns:150px 1fr;gap:16px;max-width:none}.flask{max-width:150px}}
 .flask .liq{animation:slosh 4s ease-in-out infinite}
 @keyframes slosh{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
 .flask .bub{animation:bub 3.2s ease-in infinite;opacity:0}
@@ -246,18 +255,27 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
 <!-- ABOUT -->
 <section id="about" class="tilebg">
   <div class="wrap about">
-    <svg class="flask rv" viewBox="0 0 300 360" role="img" aria-label="スパイスの入ったフラスコ">
+    <figure class="gauge rv">
+    <svg class="flask" viewBox="0 0 300 360" role="img" aria-label="開業までの道のりを示すフラスコ">
       <defs><clipPath id="fc"><path d="M118 30h64v92l86 168c10 20-4 42-26 42H58c-22 0-36-22-26-42l86-168z"/></clipPath></defs>
       <g clip-path="url(#fc)">
         <rect x="0" y="0" width="300" height="360" fill="#FBFAF7"/>
-        <path class="liq" d="M-40 220 C 20 200, 60 240, 120 220 S 220 200, 280 220 S 360 240, 400 220 V 400 H -40 Z" fill="#C08A1E" opacity=".9"/>
-        <path class="liq" style="animation-delay:-1.5s" d="M-40 236 C 30 222, 70 252, 130 236 S 230 222, 290 236 S 360 250, 400 236 V 400 H -40 Z" fill="#9C6C10" opacity=".6"/>
+        <g id="liqLevel" style="transition:transform 1.6s cubic-bezier(.2,.8,.2,1)">
+          <path class="liq" d="M-40 220 C 20 200, 60 240, 120 220 S 220 200, 280 220 S 360 240, 400 220 V 400 H -40 Z" fill="#C08A1E" opacity=".9"/>
+          <path class="liq" style="animation-delay:-1.5s" d="M-40 236 C 30 222, 70 252, 130 236 S 230 222, 290 236 S 360 250, 400 236 V 400 H -40 Z" fill="#9C6C10" opacity=".6"/>
+        </g>
         <g fill="#fff"><circle class="bub" cx="120" cy="300" r="6"/><circle class="bub" cx="165" cy="310" r="4"/><circle class="bub" cx="190" cy="295" r="5"/><circle class="bub" cx="140" cy="315" r="3"/></g>
+        <g stroke="#1C1C1B" stroke-width="2" opacity=".35"><line x1="128" y1="294" x2="150" y2="294"/><line x1="128" y1="258" x2="150" y2="258"/><line x1="128" y1="222" x2="150" y2="222"/><line x1="128" y1="186" x2="150" y2="186"/><line x1="128" y1="150" x2="150" y2="150"/></g>
       </g>
       <path d="M118 30h64v92l86 168c10 20-4 42-26 42H58c-22 0-36-22-26-42l86-168z" fill="none" stroke="#1C1C1B" stroke-width="5" stroke-linejoin="round"/>
       <rect x="108" y="20" width="84" height="16" rx="4" fill="#1C1C1B"/>
-      <g font-family="IBM Plex Mono,monospace" font-size="11" fill="#6A6862" letter-spacing="2"><text x="200" y="160">— 300</text><text x="214" y="200">— 200</text><text x="232" y="240">— 100</text></g>
     </svg>
+    <figcaption>
+      <div class="g-title mono">ROAD TO OPEN</div>
+      <ol class="stages"><li>11月　はじめまして</li><li>12月　店づくり</li><li>1月　厨房とメニュー</li><li>2月　オープン準備</li><li>3月頃　OPEN</li></ol>
+      <p class="g-note">液の高さは、オープンまでの道のり。泡は、毎週の試作です。</p>
+    </figcaption>
+    </figure>
     <div>
       <div class="eyebrow rv">ABOUT THE LAB</div>
       <h2 class="rv d1">香りで食べてもらう、<br>スパイスの実験室。</h2>
@@ -376,6 +394,8 @@ const T={
  '.bar nav a':{en:['About','Now Testing','Lab Journal','Building the Lab','Access'],ko:['연구소 소개','지금의 연구','연구 일지','연구소가 생기기까지','오시는 길']},
  '.hero .sub':{en:['Spice dishes and deli in Tsuruichi, Takamatsu. A small, take-out-only lab.'],ko:['다카마쓰 쓰루이치초의 스파이스 요리와 델리. 테이크아웃 전문의 작은 연구소입니다.']},
  '.label b':{en:['In progress'],ko:['연구 중']},
+ '.stages li':{en:['Nov　Hello','Dec　Building the shop','Jan　Kitchen &amp; menu','Feb　Getting ready','Mar 2027　OPEN'],ko:['11월　첫인사','12월　가게 만들기','1월　주방과 메뉴','2월　오픈 준비','3월경　OPEN']},
+ '.g-note':{en:['The liquid shows how close we are to opening. The bubbles are our weekly trials.'],ko:['액체의 높이는 오픈까지의 여정. 거품은 매주의 시작품입니다.']},
  '#about h2':{en:['A spice lab where<br>aroma comes first.'],ko:['향으로 즐기는,<br>스파이스 실험실.']},
  '#about .lead':{en:['Our theme is “a spice laboratory.” Rather than heat, we focus on aroma and the seasons, developing spice dishes and deli one plate at a time. For lunch — and on weekends (Fri–Sat), for dinner too.','A small shop run by one person, from prep to hand-off. It may take a little longer when we are busy, but every plate is handed over with care.'],ko:['08RA SPICE LAB의 테마는 ‘스파이스 실험실’. 매운맛보다 향과 계절을 즐기는 스파이스 요리와 델리를 한 접시씩 연구하고 있습니다. 점심으로, 주말(금・토)에는 저녁으로도.','준비부터 전달까지 혼자 운영하는 작은 가게입니다. 붐비는 시간에는 기다리실 수 있지만, 한 접시 한 접시 정성껏 건네드립니다.']},
  '.spec h3':{en:['Spice Dishes','5–6 Deli Dishes','Spice Kits'],ko:['스파이스 요리','델리 5~6종','스파이스 키트']},
@@ -436,6 +456,21 @@ function setLang(l){
   if(!l){const n=(navigator.language||'ja').toLowerCase();l=n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en'}
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
   setLang(l);
+})();
+// ===== flask gauge: liquid level = road to opening (by month) =====
+(function(){
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
+  let idx; // 0:Nov 1:Dec 2:Jan 3:Feb 4:Mar+
+  if(y<2026||(y===2026&&m<11))idx=0; else if(y===2026)idx=m===11?0:1; else if(y===2027&&m<=3)idx=m+1; else idx=4;
+  const lis=document.querySelectorAll('.stages li');
+  lis.forEach((li,i)=>{li.classList.toggle('done',i<idx);li.classList.toggle('now',i===idx)});
+  const levels=[294,258,222,186,150]; // liquid top y for each stage
+  const g=document.getElementById('liqLevel');
+  const target=levels[idx]+6; // a little below the line = "in progress"
+  const set=()=>{g.style.transform=`translateY(${target-220}px)`};
+  g.style.transform='translateY(120px)';
+  const go=new IntersectionObserver(es=>{if(es[0].isIntersecting){set();go.disconnect()}},{threshold:.3});
+  go.observe(g.closest('svg'));
 })();
 // ===== analytics events (GA4) =====
 function track(name,params){try{if(window.gtag)gtag('event',name,params||{})}catch(e){}}
