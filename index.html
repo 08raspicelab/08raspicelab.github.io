@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>08RA SPICE LAB｜高松のスパイスラボ</title>
-<meta name="description" content="高松・鶴市町のスパイスカレーとデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。2027年3月頃オープン予定。">
+<meta name="description" content="高松・鶴市町のスパイス料理とデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。2027年3月頃オープン予定。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="08RA SPICE LAB｜高松のスパイスラボ">
-<meta property="og:description" content="高松・鶴市町のスパイスカレーとデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。">
+<meta property="og:description" content="高松・鶴市町のスパイス料理とデリ、テイクアウト専門店。四国の食材を、スパイスで研究しています。">
 <meta property="og:url" content="https://08raspicelab.github.io/">
 <meta property="og:image" content="https://08raspicelab.github.io/img/counter_done.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://08raspicelab.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@800;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --tile:#F3F1EB; --paper:#FBFAF7; --ink:#1C1C1B; --steel:#6A6862; --line:#D8D4CA;
@@ -46,6 +46,16 @@ a{color:inherit}
 .bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .ig{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:13px;text-decoration:none;font-weight:700}
 @media (max-width:760px){.bar nav{display:none}}
+.bar .right{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:12px;font-weight:700;color:inherit;background:transparent;border:0;padding:5px 10px;cursor:pointer;opacity:.75}
+.lang button[aria-pressed="true"]{background:currentColor;opacity:1}
+.lang button[aria-pressed="true"]{color:#1c1c1b;background:#fff}
+.bar.solid .lang button[aria-pressed="true"]{color:#fff;background:var(--ink)}
+@media (max-width:420px){.bar .ig{display:none}}
+html[lang="ko"] body{font-family:"Noto Sans KR",var(--round)}
+html[lang="ko"] .hero h1{font-family:"Noto Sans KR",sans-serif;font-weight:900}
+html[lang="en"] .hero h1{letter-spacing:0}
 
 /* HERO */
 .hero{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
@@ -58,7 +68,7 @@ a{color:inherit}
 .lab-id{display:inline-flex;gap:14px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.22em;opacity:.9}
 .lab-id .dot{width:9px;height:9px;border-radius:50%;background:#7CD38A;box-shadow:0 0 0 0 rgba(124,211,138,.7);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,211,138,.7)}70%{box-shadow:0 0 0 12px rgba(124,211,138,0)}100%{box-shadow:0 0 0 0 rgba(124,211,138,0)}}
-.hero h1{font-family:"M PLUS 1p","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(34px,6.8vw,82px);line-height:1.3;margin:18px 0 14px;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1{font-weight:900;font-size:clamp(34px,6.8vw,82px);line-height:1.3;margin:18px 0 14px;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
 .hero .sub{font-size:clamp(15px,2vw,19px);opacity:0;animation:fade 1s 1.6s forwards}
@@ -105,6 +115,7 @@ h2{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.35;margin:14px
 .spec .no{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--steel);display:flex;justify-content:space-between}
 .spec h3{font-size:22px;margin:10px 0 6px;font-weight:900}
 .spec p{margin:0;font-size:15px;color:#3a3936}
+.spec p.dish{font-weight:700;color:var(--gold);font-size:16px;margin:-2px 0 8px;letter-spacing:.04em}
 .spec .tag{position:absolute;top:-12px;right:18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:3px 10px;border-radius:999px;color:#fff}
 .t-gold{background:var(--gold)}.t-olive{background:var(--olive)}.t-sea{background:var(--sea)}
 
@@ -201,7 +212,10 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
 <header class="bar" id="bar">
   <a class="brand" href="#top">08RA SPICE LAB</a>
   <nav><a href="#about">研究所について</a><a href="#trial">いまの研究</a><a href="#journal">研究日誌</a><a href="#log">研究所ができるまで</a><a href="#access">アクセス</a></nav>
-  <a class="ig" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ko" lang="ko">한국어</button></div>
+    <a class="ig" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a>
+  </div>
 </header>
 
 <!-- HERO -->
@@ -211,8 +225,8 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
   <div class="inner">
     <div class="lab-id"><span class="dot"></span><span>NOW RESEARCHING</span><span>／ TAKAMATSU, KAGAWA</span></div>
     <h1 id="title" aria-label="四国の食材を、スパイスで研究する。">四国の食材を、<br>スパイスで研究する。</h1>
-    <p class="sub">高松・鶴市町のスパイスカレーとデリ。テイクアウト専門の、小さな研究所です。</p>
-    <div class="stamp"><span class="chip gold">OPEN 2027.03 頃</span><span class="chip">TAKE OUT ONLY</span><span class="chip">CURRY ／ DELI ／ SPICE KIT</span></div>
+    <p class="sub">高松・鶴市町のスパイス料理とデリ。テイクアウト専門の、小さな研究所です。</p>
+    <div class="stamp"><span class="chip gold">OPEN 2027.03 頃</span><span class="chip">TAKE OUT ONLY</span><span class="chip">SPICE DISH ／ DELI ／ SPICE KIT</span></div>
   </div>
   <div class="label" aria-hidden="true">08RA SPICE LAB<b>研究中</b><div class="row"><span>LAB No.</span><span>001</span></div><div class="row"><span>PLACE</span><span>TAKAMATSU</span></div><div class="row"><span>OPEN</span><span>2027.03</span></div></div>
   <div class="scroll-cue">SCROLL</div>
@@ -238,13 +252,13 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
     <div>
       <div class="eyebrow rv">ABOUT THE LAB</div>
       <h2 class="rv d1">香りで食べてもらう、<br>スパイスの実験室。</h2>
-      <p class="lead rv d2">08RA SPICE LAB のテーマは「スパイスの実験室」。辛さで押さず、香りと季節を楽しむカレーとデリを、ひと皿ずつ研究しています。お昼ごはんに、週末（金・土）は夕ごはんにも。</p>
+      <p class="lead rv d2">08RA SPICE LAB のテーマは「スパイスの実験室」。辛さで押さず、香りと季節を楽しむスパイス料理とデリを、ひと皿ずつ研究しています。お昼ごはんに、週末（金・土）は夕ごはんにも。</p>
       <p class="lead rv d3">仕込みからお渡しまで、店主ひとりの小さな店です。混み合う時間はお待たせすることがありますが、一皿ずつ丁寧にお渡しします。</p>
     </div>
   </div>
   <div class="wrap specs">
-    <article class="spec rv"><span class="tag t-gold">MAIN</span><div class="no"><span>SAMPLE No.01</span><span>CURRY</span></div><h3>スパイスカレー</h3><p>香りを楽しむカレーを研究中。辛くしたい方には、チリを足してお渡しします。</p></article>
-    <article class="spec rv d1"><span class="tag t-olive">DAILY</span><div class="no"><span>SAMPLE No.02</span><span>DELI</span></div><h3>デリ 5〜6種</h3><p>野菜を中心に、季節で入れ替え。カレーに添えても、その日のおかずにしても。</p></article>
+    <article class="spec rv"><span class="tag t-gold">MAIN</span><div class="no"><span>SAMPLE No.01</span><span>SPICE DISH</span></div><h3>スパイス料理</h3><p class="dish">カレー＆ルーローハン</p><p>香りを楽しむスパイス料理を研究中。辛くしたい方には、チリを足してお渡しします。</p></article>
+    <article class="spec rv d1"><span class="tag t-olive">DAILY</span><div class="no"><span>SAMPLE No.02</span><span>DELI</span></div><h3>デリ 5〜6種</h3><p>野菜を中心に、季節で入れ替え。スパイス料理に添えても、その日のおかずにしても。</p></article>
     <article class="spec rv d2"><span class="tag t-sea">AT HOME</span><div class="no"><span>SAMPLE No.03</span><span>SPICE KIT</span></div><h3>スパイスキット</h3><p>お店の香りを、ご家庭で。店頭で販売する予定です。</p></article>
   </div>
 </section>
@@ -258,7 +272,7 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
   </svg>
   <div class="wrap">
     <div class="eyebrow rv">FROM KAGAWA</div>
-    <h2 class="rv d1">瀬戸内のとなりの、<br>小さな研究所。</h2>
+    <h2 class="rv d1">瀬戸内のまちの、<br>小さな研究所。</h2>
     <p class="lead rv d2">高松の、穏やかな海と空のそば。四国の食材とスパイスの組み合わせを、季節ごとに試していきます。</p>
     <div class="facts rv d3"><span>TAKAMATSU</span><span>TSURUICHI</span><span>SHIKOKU INGREDIENTS</span><span>SEASONAL</span></div>
   </div>
@@ -276,8 +290,8 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
     <p class="lead rv d2">試作したものを、Instagram で記録しています。メニューはオープンまでに少しずつ決めていきます。</p>
     <div class="trials">
       <article class="card rv"><div class="ph"><video src="img/trial001_loop.mp4" poster="img/trial001_poster.jpg" autoplay muted loop playsinline aria-label="LAB TRIAL #001 安納芋とベーコンの試作" style="width:100%;height:100%;object-fit:cover"></video></div><div class="tx"><div class="mono">LAB TRIAL #001</div><h3>安納芋とベーコン</h3></div></article>
-      <article class="card rv d1"><div class="ph"><img src="img/note01_curry.jpg" alt="カレーの試作" loading="lazy"></div><div class="tx"><div class="mono">LAB NOTE #01</div><h3>カレーの試作をはじめました</h3></div></article>
-      <article class="card rv d2"><div class="ph"><img src="img/note01_cumin.jpg" alt="クミン" loading="lazy"></div><div class="tx"><div class="mono">SPICE NOTE</div><h3>スパイスを一つずつ知る</h3></div></article>
+      <article class="card rv d1"><div class="ph"><img src="img/trial_curry.jpg" alt="試作のカレーとキャロットラペ" loading="lazy"></div><div class="tx"><div class="mono">LAB NOTE #01</div><h3>試作をはじめました</h3></div></article>
+      <article class="card rv d2"><div class="ph"><img src="img/note_turmeric.jpg" alt="ターメリックがよく使われる料理" loading="lazy"></div><div class="tx"><div class="mono">SPICE NOTE</div><h3>スパイスを一つずつ知る</h3></div></article>
     </div>
     <a class="btn rv" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">試作の続きを Instagram で見る <span aria-hidden="true">→</span></a>
   </div>
@@ -312,7 +326,7 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
 <section id="access">
   <div class="wrap">
     <div class="eyebrow rv">LAB DATA</div>
-    <h2 class="rv d1">ご予約とお店のこと。</h2>
+    <h2 class="rv d1">お店のこと。</h2>
     <div class="split">
       <div class="panel lab-sheet rv">
         <div class="sheet-head mono"><span>LAB SHEET</span><span>No.08RA-001</span></div>
@@ -323,7 +337,7 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
       <div class="panel rv d1">
         <table class="data">
           <tr><th>店名</th><td>08RA SPICE LAB<br><span class="note">オハラ スパイス ラボ</span></td></tr>
-          <tr><th>業態</th><td>スパイスカレー・デリのテイクアウト専門店／スパイスキット</td></tr>
+          <tr><th>業態</th><td>スパイス料理（カレー＆ルーローハン）とデリのテイクアウト専門店／スパイスキット</td></tr>
           <tr><th>所在地</th><td>香川県高松市鶴市町<br><span class="note">詳しい場所はオープンが近づいたらお知らせします</span></td></tr>
           <tr><th>オープン</th><td>2027年3月頃</td></tr>
           <tr><th>営業日</th><td>火・水 11:00〜16:00<br>金・土 11:00〜19:00</td></tr>
@@ -346,31 +360,69 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
 </footer>
 
 <script>
-// title: split into characters for the rise animation
+// ===== languages: ja / en / ko =====
+const T={
+ '.bar nav a':{en:['About','Now Testing','Lab Journal','Building the Lab','Access'],ko:['연구소 소개','지금의 연구','연구 일지','연구소가 생기기까지','오시는 길']},
+ '.hero .sub':{en:['Spice dishes and deli in Tsuruichi, Takamatsu. A small, take-out-only lab.'],ko:['다카마쓰 쓰루이치초의 스파이스 요리와 델리. 테이크아웃 전문의 작은 연구소입니다.']},
+ '.label b':{en:['In progress'],ko:['연구 중']},
+ '#about h2':{en:['A spice lab where<br>aroma comes first.'],ko:['향으로 즐기는,<br>스파이스 실험실.']},
+ '#about .lead':{en:['Our theme is “a spice laboratory.” Rather than heat, we focus on aroma and the seasons, developing spice dishes and deli one plate at a time. For lunch — and on weekends (Fri–Sat), for dinner too.','A small shop run by one person, from prep to hand-off. It may take a little longer when we are busy, but every plate is handed over with care.'],ko:['08RA SPICE LAB의 테마는 ‘스파이스 실험실’. 매운맛보다 향과 계절을 즐기는 스파이스 요리와 델리를 한 접시씩 연구하고 있습니다. 점심으로, 주말(금・토)에는 저녁으로도.','준비부터 전달까지 혼자 운영하는 작은 가게입니다. 붐비는 시간에는 기다리실 수 있지만, 한 접시 한 접시 정성껏 건네드립니다.']},
+ '.spec h3':{en:['Spice Dishes','5–6 Deli Dishes','Spice Kits'],ko:['스파이스 요리','델리 5~6종','스파이스 키트']},
+ '.spec p.dish':{en:['Curry &amp; Lu Rou Fan'],ko:['카레 &amp; 루러우판']},
+ '.spec p:not(.dish)':{en:['Aroma-first spice dishes, now in development. Want it hotter? We will add chili for you.','Mostly vegetables, changing with the seasons. Pair them with a spice dish, or enjoy as a side.','Our aromas, for your home kitchen. Planned for sale in the shop.'],ko:['향을 즐기는 스파이스 요리를 연구 중입니다. 맵게 원하시면 칠리를 더해 드립니다.','채소 중심으로 계절마다 바뀝니다. 스파이스 요리와 함께, 또는 그날의 반찬으로.','가게의 향을 집에서. 매장에서 판매할 예정입니다.']},
+ '.kagawa h2':{en:['A small lab<br>in a Setouchi town.'],ko:['세토우치 마을의<br>작은 연구소.']},
+ '.kagawa .lead':{en:['Near the calm sea and sky of Takamatsu, we test pairings of Shikoku ingredients and spices, season by season.'],ko:['다카마쓰의 잔잔한 바다와 하늘 곁에서, 시코쿠의 식재료와 스파이스의 조합을 계절마다 시험합니다.']},
+ '#trial h2':{en:['Now testing.'],ko:['지금의 연구.']},
+ '#trial .lead':{en:['We record our trials on Instagram. The menu will be decided little by little before opening.'],ko:['시작품은 Instagram에 기록하고 있습니다. 메뉴는 오픈까지 조금씩 정해 갑니다.']},
+ '#trial .card h3':{en:['Annō sweet potato &amp; bacon','Trials have begun','Getting to know each spice'],ko:['안노 고구마와 베이컨','시작품을 만들기 시작했습니다','스파이스를 하나씩 알아가기']},
+ '#trial .btn':{en:['See more trials on Instagram <span aria-hidden="true">→</span>'],ko:['Instagram에서 시작품 더 보기 <span aria-hidden="true">→</span>']},
+ '#journal h2':{en:['Lab journal.'],ko:['연구 일지.']},
+ '#journal .lead':{en:['The entries we have posted on Instagram, kept here too. Swipe sideways.'],ko:['Instagram에 올린 기록을 여기에도 남깁니다. 옆으로 넘겨 보세요.']},
+ '#log h2':{en:['Building the lab.'],ko:['연구소가 생기기까지.']},
+ '.step h3':{en:['From the frame','The top goes on','White tiles','The lab counter'],ko:['뼈대부터','상판이 올라가다','하얀 타일','연구소의 카운터']},
+ '.step p':{en:['The counter started as a wooden frame.','With the black top in place, the hand-off spot took shape.','White tiles gave it the look of a laboratory.','This is where we will hand over each plate. More on Instagram in “Road to Opening.”'],ko:['카운터는 나무 뼈대에서 시작했습니다.','검은 상판이 올라가, 음식을 건네는 자리가 모습을 드러냈습니다.','하얀 타일을 붙여 실험실다운 얼굴이 되었습니다.','이곳에서 한 접시씩 건네드립니다. 이어지는 이야기는 Instagram ‘개업으로 가는 길’에서.']},
+ '#access h2':{en:['About the shop.'],ko:['가게 안내.']},
+ '.lab-sheet h3':{en:['A small,<br>take-out-only lab.'],ko:['테이크아웃 전문의<br>작은 연구소입니다.']},
+ '.lab-sheet p':{en:['No dine-in. We may close early when sold out. Latest updates on Instagram.'],ko:['매장 내 식사는 할 수 없습니다. 다 팔리면 일찍 닫을 수 있습니다. 최신 소식은 Instagram에서 알려 드립니다.']},
+ '.data th':{en:['Name','Type','Location','Opening','Hours','Closed','Parking','Payment'],ko:['상호','업태','위치','오픈','영업시간','정기 휴일','주차장','결제']},
+ '.data td':{en:['08RA SPICE LAB<br><span class="note">Ohara Spice Lab</span>','Take-out spice dishes (curry &amp; lu rou fan) and deli / spice kits','Tsuruichi-cho, Takamatsu, Kagawa<br><span class="note">The exact location will be announced closer to opening.</span>','Around March 2027','Tue–Wed 11:00–16:00<br>Fri–Sat 11:00–19:00','Sun, Mon, Thu','2 spaces','Cash, credit cards (Visa, Mastercard), QR code payments'],ko:['08RA SPICE LAB<br><span class="note">오하라 스파이스 랩</span>','스파이스 요리(카레 &amp; 루러우판)와 델리 테이크아웃 전문점 / 스파이스 키트','가가와현 다카마쓰시 쓰루이치초<br><span class="note">자세한 위치는 오픈이 가까워지면 알려 드립니다.</span>','2027년 3월경','화・수 11:00~16:00<br>금・토 11:00~19:00','일・월・목','2대','현금, 신용카드(Visa・Mastercard), QR코드 결제']},
+ 'footer .big':{en:['We will announce opening day<br>first on Instagram.'],ko:['오픈 날짜는<br>Instagram에서 가장 먼저 알려 드립니다.']},
+ 'footer .btn':{en:['Follow @08ra_spicelab <span aria-hidden="true">→</span>'],ko:['@08ra_spicelab 팔로우 <span aria-hidden="true">→</span>']}
+};
+const TITLE={ja:'四国の食材を、<br>スパイスで研究する。',en:'Shikoku ingredients,<br>studied with spice.',ko:'시코쿠의 식재료를,<br>스파이스로 연구합니다.'};
+const TICK={ja:['NOW TESTING','<b>スパイス料理</b>','<b>カレー＆ルーローハン</b>','<b>野菜のデリ</b>','<b>スパイスキット</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN 2027.03 頃'],
+ en:['NOW TESTING','<b>SPICE DISHES</b>','<b>CURRY &amp; LU ROU FAN</b>','<b>VEGETABLE DELI</b>','<b>SPICE KITS</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN MAR 2027'],
+ ko:['NOW TESTING','<b>스파이스 요리</b>','<b>카레 &amp; 루러우판</b>','<b>채소 델리</b>','<b>스파이스 키트</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN 2027.03']};
+const SERIES={'開業への道':{en:'ROAD TO OPENING',ko:'개업으로 가는 길'},'研究日誌':{en:'LAB NOTE',ko:'연구 일지'},'LAB TRIAL':{en:'LAB TRIAL',ko:'LAB TRIAL'},'SPICE NOTE':{en:'SPICE NOTE',ko:'SPICE NOTE'}};
+const J=[
+  ['2026.11.21','開業への道','s-road','#04','img/road04.jpg',{ja:'開業への道 #04',en:'Road to Opening #04',ko:'개업으로 가는 길 #04'}],
+  ['2026.11.18','LAB TRIAL','s-trial','#001','img/trial001_poster.jpg',{ja:'安納芋とベーコン',en:'Annō sweet potato &amp; bacon',ko:'안노 고구마와 베이컨'}],
+  ['2026.11.16','SPICE NOTE','s-note','#04','img/note_cardamom.jpg',{ja:'カルダモン',en:'Cardamom',ko:'카다멈'}],
+  ['2026.11.14','開業への道','s-road','#03','img/road03.jpg',{ja:'なぜ、高松だったのか',en:'Why Takamatsu?',ko:'왜 다카마쓰였을까'}],
+  ['2026.11.12','SPICE NOTE','s-note','#03','img/note_pepper.jpg',{ja:'黒こしょう',en:'Black pepper',ko:'흑후추'}],
+  ['2026.11.09','SPICE NOTE','s-note','#02','img/note_cumin.jpg',{ja:'クミン',en:'Cumin',ko:'커민'}],
+  ['2026.11.07','開業への道','s-road','#02','img/road02.jpg',{ja:'なぜ東京を離れたのか',en:'Why we left Tokyo',ko:'왜 도쿄를 떠났을까'}],
+  ['2026.11.06','SPICE NOTE','s-note','#01','img/note_turmeric.jpg',{ja:'ターメリック',en:'Turmeric',ko:'강황'}],
+  ['2026.11.04','研究日誌','s-diary','#01','img/note01_curry.jpg',{ja:'試作をはじめました',en:'Trials have begun',ko:'시작품을 만들기 시작했습니다'}],
+  ['2026.10.31','開業への道','s-road','#01','img/road01.jpg',{ja:'08RA SPICE LAB、つくっています',en:'Building 08RA SPICE LAB',ko:'08RA SPICE LAB을 만들고 있습니다'}]
+];
+// keep the Japanese originals from the page
+const JA={};for(const s in T){JA[s]=[...document.querySelectorAll(s)].map(e=>e.innerHTML)}
+function splitTitle(html){let i=0;return html.split('<br>').map(p=>[...p].map(c=>`<span class="ch" aria-hidden="true" style="animation-delay:${0.25+0.05*(i++)}s">${c}</span>`).join('')).join('<br>')}
+function setLang(l){
+  document.documentElement.lang=l;
+  for(const s in T){const els=[...document.querySelectorAll(s)];els.forEach((e,i)=>{const v=l==='ja'?JA[s][i]:(T[s][l]||[])[i];if(v!==undefined)e.innerHTML=v})}
+  const t=document.getElementById('title');t.innerHTML=splitTitle(TITLE[l]);t.setAttribute('aria-label',TITLE[l].replace('<br>',''));
+  const one=TICK[l].map(s=>`<span>${s}</span><span>▸</span>`).join('');document.getElementById('run').innerHTML=one+one+one+one;
+  document.getElementById('jscroll').innerHTML=J.map(([d,s,c,n,img,t])=>{const sn=l==='ja'?s:SERIES[s][l];return `<a class="jcard" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener"><div class="ph"><img src="${img}" alt="${sn} ${n} ${t[l].replace('&amp;','&')}" loading="lazy"></div><div class="tx"><div class="meta"><span>${d}</span><span>${n}</span></div><span class="series ${c}">${sn}</span><h3>${t[l]}</h3></div></a>`}).join('');
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('08ra-lang',l)}catch(e){}
+}
 (function(){
-  const t=document.getElementById('title'); const parts=t.innerHTML.split('<br>'); let i=0;
-  t.innerHTML=parts.map(p=>[...p].map(c=>`<span class="ch" aria-hidden="true" style="animation-delay:${0.25+0.05*(i++)}s">${c}</span>`).join('')).join('<br>');
-})();
-// ticker
-(function(){
-  const items=['NOW TESTING','<b>スパイスカレー</b>','<b>野菜のデリ</b>','<b>スパイスキット</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN 2027.03 頃'];
-  const one=items.map(s=>`<span>${s}</span><span>▸</span>`).join(''); document.getElementById('run').innerHTML=one+one+one+one;
-})();
-// journal (posted on Instagram only)
-(function(){
-  const J=[
-    ['2026.11.21','開業への道','s-road','#04','img/road04.jpg','開業への道 #04'],
-    ['2026.11.18','LAB TRIAL','s-trial','#001','img/trial001_poster.jpg','安納芋とベーコン'],
-    ['2026.11.16','SPICE NOTE','s-note','#04','img/note_cardamom.jpg','カルダモン'],
-    ['2026.11.14','開業への道','s-road','#03','img/road03.jpg','なぜ、高松だったのか'],
-    ['2026.11.12','SPICE NOTE','s-note','#03','img/note_pepper.jpg','黒こしょう'],
-    ['2026.11.09','SPICE NOTE','s-note','#02','img/note_cumin.jpg','クミン'],
-    ['2026.11.07','開業への道','s-road','#02','img/road02.jpg','なぜ東京を離れたのか'],
-    ['2026.11.06','SPICE NOTE','s-note','#01','img/note_turmeric.jpg','ターメリック'],
-    ['2026.11.04','研究日誌','s-diary','#01','img/note01_curry.jpg','カレーの試作をはじめました'],
-    ['2026.10.31','開業への道','s-road','#01','img/road01.jpg','08RA SPICE LAB、つくっています']
-  ];
-  document.getElementById('jscroll').innerHTML=J.map(([d,s,c,n,img,t])=>`<a class="jcard" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener"><div class="ph"><img src="${img}" alt="${s} ${n} ${t}" loading="lazy"></div><div class="tx"><div class="meta"><span>${d}</span><span>${n}</span></div><span class="series ${c}">${s}</span><h3>${t}</h3></div></a>`).join('');
+  let l='ja';try{l=localStorage.getItem('08ra-lang')||''}catch(e){}
+  if(!l){const n=(navigator.language||'ja').toLowerCase();l=n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en'}
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+  setLang(l);
 })();
 // top bar
 const bar=document.getElementById('bar');
