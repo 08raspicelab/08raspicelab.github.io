@@ -321,9 +321,9 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
     <h2 class="rv d1">いまの研究。</h2>
     <p class="lead rv d2">試作したものを、Instagram で記録しています。メニューはオープンまでに少しずつ決めていきます。</p>
     <div class="trials">
-      <article class="card rv"><div class="ph"><video src="img/trial001_loop.mp4" poster="img/trial001_poster.jpg" autoplay muted loop playsinline aria-label="LAB TRIAL #001 安納芋とベーコンの試作" style="width:100%;height:100%;object-fit:cover"></video></div><div class="tx"><div class="mono">LAB TRIAL #001</div><h3>安納芋とベーコン</h3></div></article>
-      <article class="card rv d1"><div class="ph"><img src="img/trial_curry.jpg" alt="試作のカレーとキャロットラペ" loading="lazy"></div><div class="tx"><div class="mono">LAB NOTE #01</div><h3>試作をはじめました</h3></div></article>
-      <article class="card rv d2"><div class="ph"><img src="img/note_turmeric.jpg" alt="ターメリックがよく使われる料理" loading="lazy"></div><div class="tx"><div class="mono">SPICE NOTE</div><h3>スパイスを一つずつ知る</h3></div></article>
+      <article class="card rv"><div class="ph"><img src="img/trial005.jpg" alt="LAB TRIAL #005 彩り野菜のピクルスの試作" loading="lazy"></div><div class="tx"><div class="mono">LAB TRIAL #005</div><h3>彩り野菜のピクルス</h3></div></article>
+      <article class="card rv d1"><div class="ph"><img src="img/trial004.jpg" alt="LAB TRIAL #004 ベーコンとかぼちゃのデリサラダの試作" loading="lazy"></div><div class="tx"><div class="mono">LAB TRIAL #004</div><h3>ベーコンとかぼちゃ</h3></div></article>
+      <article class="card rv d2"><div class="ph"><img src="img/trial003.jpg" alt="LAB TRIAL #003 ブロッコリーとたまごのデリサラダの試作" loading="lazy"></div><div class="tx"><div class="mono">LAB TRIAL #003</div><h3>ブロッコリーとたまご</h3></div></article>
     </div>
     <a class="btn rv" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">試作の続きを Instagram で見る <span aria-hidden="true">→</span></a>
   </div>
@@ -409,7 +409,7 @@ const T={
  '.kagawa .lead':{en:['Near the calm sea and sky of Takamatsu, we test pairings of Shikoku ingredients and spices, season by season.'],ko:['다카마쓰의 잔잔한 바다와 하늘 곁에서, 시코쿠의 식재료와 스파이스의 조합을 계절마다 시험합니다.']},
  '#trial h2':{en:['Now testing.'],ko:['지금의 연구.']},
  '#trial .lead':{en:['We record our trials on Instagram. The menu will be decided little by little before opening.'],ko:['시작품은 Instagram에 기록하고 있습니다. 메뉴는 오픈까지 조금씩 정해 갑니다.']},
- '#trial .card h3':{en:['Annō sweet potato &amp; bacon','Trials have begun','Getting to know each spice'],ko:['안노 고구마와 베이컨','시작품을 만들기 시작했습니다','스파이스를 하나씩 알아가기']},
+ '#trial .card h3':{en:['Colorful vegetable pickles','Bacon &amp; kabocha','Broccoli &amp; egg'],ko:['알록달록 채소 피클','베이컨과 단호박','브로콜리와 달걀']},
  '#trial .btn':{en:['See more trials on Instagram <span aria-hidden="true">→</span>'],ko:['Instagram에서 시작품 더 보기 <span aria-hidden="true">→</span>']},
  '#journal h2':{en:['Lab journal.'],ko:['연구 일지.']},
  '#journal .lead':{en:['The entries we have posted on Instagram, kept here too. Swipe sideways.'],ko:['Instagram에 올린 기록을 여기에도 남깁니다. 옆으로 넘겨 보세요.']},
@@ -432,6 +432,14 @@ const TICK={ja:['NOW TESTING','<b>スパイス料理</b>','<b>カレー＆ルー
  ko:['NOW TESTING','<b>스파이스 요리</b>','<b>카레 &amp; 루러우판</b>','<b>채소 델리</b>','<b>스파이스 키트</b>','TAKAMATSU・KAGAWA','TAKE OUT ONLY','OPEN 2027.03']};
 const SERIES={'開業への道':{en:'ROAD TO OPENING',ko:'개업으로 가는 길'},'研究日誌':{en:'LAB NOTE',ko:'연구 일지'},'LAB TRIAL':{en:'LAB TRIAL',ko:'LAB TRIAL'},'SPICE NOTE':{en:'SPICE NOTE',ko:'SPICE NOTE'}};
 const J=[
+  ['2026.12.19','開業への道','s-road','#08','img/road08.jpg',{ja:'ラボに灯りがついた',en:'The lights are on in the lab',ko:'연구소에 불이 켜졌습니다'}],
+  ['2026.12.16','LAB TRIAL','s-trial','#005','img/trial005.jpg',{ja:'彩り野菜のピクルス',en:'Colorful vegetable pickles',ko:'알록달록 채소 피클'}],
+  ['2026.12.12','開業への道','s-road','#07','img/road07.jpg',{ja:'シンボル完成、こだわりのカウンター',en:'Our signature counter is done',ko:'상징 완성, 공들인 카운터'}],
+  ['2026.12.09','LAB TRIAL','s-trial','#004','img/trial004.jpg',{ja:'ベーコンとかぼちゃのデリサラダ',en:'Bacon &amp; kabocha deli salad',ko:'베이컨과 단호박 델리 샐러드'}],
+  ['2026.12.05','開業への道','s-road','#06','img/road06.jpg',{ja:'床と壁ができてきた',en:'Floors and walls take shape',ko:'바닥과 벽이 생겼습니다'}],
+  ['2026.12.02','LAB TRIAL','s-trial','#003','img/trial003.jpg',{ja:'ブロッコリーとたまごのデリサラダ',en:'Broccoli &amp; egg deli salad',ko:'브로콜리와 달걀 델리 샐러드'}],
+  ['2026.11.28','開業への道','s-road','#05','img/road05.jpg',{ja:'ついに解体がはじまった',en:'Demolition finally begins',ko:'드디어 해체가 시작되었습니다'}],
+  ['2026.11.25','LAB TRIAL','s-trial','#002','img/trial002.jpg',{ja:'ごぼうとチキンのゴマ味噌サラダ',en:'Burdock &amp; chicken sesame-miso salad',ko:'우엉과 치킨 참깨된장 샐러드'}],
   ['2026.11.21','開業への道','s-road','#04','img/road04.jpg',{ja:'開業への道 #04',en:'Road to Opening #04',ko:'개업으로 가는 길 #04'}],
   ['2026.11.18','LAB TRIAL','s-trial','#001','img/trial001_poster.jpg',{ja:'安納芋とベーコン',en:'Annō sweet potato &amp; bacon',ko:'안노 고구마와 베이컨'}],
   ['2026.11.16','SPICE NOTE','s-note','#04','img/note_cardamom.jpg',{ja:'カルダモン',en:'Cardamom',ko:'카다멈'}],
