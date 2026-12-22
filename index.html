@@ -14,7 +14,10 @@
 <link rel="canonical" href="https://08raspicelab.github.io/">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FM53J79D2Y"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FM53J79D2Y');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+// staff devices: open once with ?staff=1 (undo with ?staff=0) so our own visits are left out of the numbers
+(function(){var s=null;try{var q=new URLSearchParams(location.search).get('staff');if(q==='1')localStorage.setItem('08ra_staff','1');if(q==='0')localStorage.removeItem('08ra_staff');s=localStorage.getItem('08ra_staff')}catch(e){}
+gtag('config','G-FM53J79D2Y',s==='1'?{traffic_type:'internal'}:{})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -237,7 +240,7 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
   <nav><a href="#about">研究所について</a><a href="#trial">いまの研究</a><a href="#journal">研究日誌</a><a href="#log">研究所ができるまで</a><a href="#access">アクセス</a></nav>
   <div class="right">
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ko" lang="ko">한국어</button></div>
-    <a class="ig" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a>
+    <a class="ig" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener" data-place="header">Instagram</a>
   </div>
 </header>
 
@@ -325,7 +328,7 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
       <article class="card rv d1"><div class="ph"><img src="img/trial004.jpg" alt="LAB TRIAL #004 ベーコンとかぼちゃのデリサラダの試作" loading="lazy"></div><div class="tx"><div class="mono">LAB TRIAL #004</div><h3>ベーコンとかぼちゃ</h3></div></article>
       <article class="card rv d2"><div class="ph"><img src="img/trial003.jpg" alt="LAB TRIAL #003 ブロッコリーとたまごのデリサラダの試作" loading="lazy"></div><div class="tx"><div class="mono">LAB TRIAL #003</div><h3>ブロッコリーとたまご</h3></div></article>
     </div>
-    <a class="btn rv" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">試作の続きを Instagram で見る <span aria-hidden="true">→</span></a>
+    <a class="btn rv" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener" data-place="trial_button">試作の続きを Instagram で見る <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -385,8 +388,8 @@ footer small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:
 <footer>
   <div class="wrap">
     <p class="big">オープンの日は、<br>Instagram でいちばん早くお知らせします。</p>
-    <a class="btn" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">@08ra_spicelab をフォロー <span aria-hidden="true">→</span></a>
-    <p class="links"><a href="https://sites.google.com/view/08raspicelab/%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener">店舗インフォメーション・各種リンク</a><a href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener">Instagram</a></p>
+    <a class="btn" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener" data-place="footer_follow">@08ra_spicelab をフォロー <span aria-hidden="true">→</span></a>
+    <p class="links"><a href="https://sites.google.com/view/08raspicelab/%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener" data-place="footer_link">店舗インフォメーション・各種リンク</a><a href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener" data-place="footer_link">Instagram</a></p>
     <img class="logo" src="img/logo_white.png" alt="08RA SPICE LAB">
     <small>© 08RA SPICE LAB ／ TAKAMATSU, KAGAWA</small>
     <p class="ga-note">このサイトでは、より見やすくするためのアクセス解析に Google アナリティクスを使っています（個人を特定する情報は集めていません）。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のデータの使い方</a></p>
@@ -459,7 +462,7 @@ function setLang(l){
   for(const s in T){const els=[...document.querySelectorAll(s)];els.forEach((e,i)=>{const v=l==='ja'?JA[s][i]:(T[s][l]||[])[i];if(v!==undefined)e.innerHTML=v})}
   const t=document.getElementById('title');t.innerHTML=splitTitle(TITLE[l]);t.setAttribute('aria-label',TITLE[l].replace('<br>',''));
   const one=TICK[l].map(s=>`<span>${s}</span><span>▸</span>`).join('');document.getElementById('run').innerHTML=one+one+one+one;
-  document.getElementById('jscroll').innerHTML=J.map(([d,s,c,n,img,t])=>{const sn=l==='ja'?s:SERIES[s][l];return `<a class="jcard" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener"><div class="ph"><img src="${img}" alt="${sn} ${n} ${t[l].replace('&amp;','&')}" loading="lazy"></div><div class="tx"><div class="meta"><span>${d}</span><span>${n}</span></div><span class="series ${c}">${sn}</span><h3>${t[l]}</h3></div></a>`}).join('');
+  document.getElementById('jscroll').innerHTML=J.map(([d,s,c,n,img,t])=>{const sn=l==='ja'?s:SERIES[s][l];return `<a class="jcard" href="https://www.instagram.com/08ra_spicelab/" target="_blank" rel="noopener" data-place="journal_card" data-item="${s} ${n}"><div class="ph"><img src="${img}" alt="${sn} ${n} ${t[l].replace('&amp;','&')}" loading="lazy"></div><div class="tx"><div class="meta"><span>${d}</span><span>${n}</span></div><span class="series ${c}">${sn}</span><h3>${t[l]}</h3></div></a>`}).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   try{localStorage.setItem('08ra-lang',l)}catch(e){}
 }
@@ -497,13 +500,14 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a,button');if(!a)return;
   const href=a.getAttribute('href')||'';
   if(a.closest('.lang')){track('lang_switch',{to:a.dataset.l});return}
-  if(a.classList.contains('jcard')){track('journal_click',{title:(a.querySelector('h3')||a).textContent.trim()});return}
-  if(href.includes('instagram.com')){track('instagram_click',{place:(a.closest('header,section,footer')||{}).id||(a.closest('footer')?'footer':'header')});return}
-  if(href.includes('sites.google.com')){track('hub_click',{place:'footer'});return}
+  const place=a.dataset.place||'other';
+  // every way to Instagram is one event; "place" tells which button, "item" which journal card
+  if(href.includes('instagram.com')){track('instagram_click',{place:place,item:a.dataset.item||'-'});return}
+  if(href.includes('sites.google.com')){track('hub_click',{place:place});return}
   if(href.startsWith('#')){track('nav_click',{to:href.slice(1)});return}
 });
-// trial video played
-(function(){const v=document.querySelector('#trial video');if(v){let done=false;v.addEventListener('playing',()=>{if(!done){done=true;track('video_play',{video:'lab_trial_001'})}})}})();
+// the journal row was swiped sideways (once per page view)
+(function(){const j=document.getElementById('jscroll');if(!j)return;let done=false;j.addEventListener('scroll',()=>{if(!done&&j.scrollLeft>200){done=true;track('journal_scroll',{})}},{passive:true})})();
 // top bar
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>innerHeight*.7),{passive:true});
